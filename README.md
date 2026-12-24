@@ -10,6 +10,8 @@ The Loop, the river and the lakefront, with terrain, streets, parks and building
 
 By [Reza Ghaeli](https://github.com/RezaGhaeli). Built on [Living Boston](https://github.com/RealMithrandir/living-boston) by [Philip Anderson](https://pja.fyi), part of [Living World](https://world.pja.fyi).
 
+From Chicago’s iconic skyline and moving trains to its traffic, building permits, street activity, and lakefront conditions, Living Chicago brings the city’s data together into a single, immersive digital environment — a place to explore, observe, and discover the rhythms of urban life. It is an independent experiment in urban visualization, built through AI-assisted development.
+
 ## Status
 
 An early version that runs on your own computer. There is no public site yet.
