@@ -2,9 +2,11 @@
 
 **A 3D digital twin of Chicago in the browser, built from open data.**
 
-The Loop, the river and the lakefront, with terrain, streets, parks and buildings at their mapped heights. The light follows the real time of day in Chicago. Live aircraft, trains and buses are planned next.
+The whole city, from O'Hare to the far South Side, with terrain, water, streets, parks and buildings at their mapped heights. The light follows the real time of day in Chicago. Live aircraft, trains and buses are planned next.
 
-![Downtown Chicago at dusk, with the river, Grant Park, Navy Pier and Lake Michigan](docs/media/chicago-overview.jpg)
+![Downtown Chicago in afternoon light, with the river, the Loop, Grant Park, Navy Pier and Soldier Field](docs/media/chicago-cover.jpg)
+
+![Chicago's lakefront from Lincoln Park to Douglas, with the river and its South Branch](docs/media/chicago-overview.jpg)
 
 ![The Loop at night, looking toward the river and Streeterville](docs/media/chicago-loop.jpg)
 
