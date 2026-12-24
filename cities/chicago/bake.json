@@ -1,0 +1,43 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/us/illinois-latest.osm.pbf",
+  "gtfs": [],
+  "landmarks": [
+    [
+      "^(Willis|Sears) Tower$",
+      "glass",
+      0
+    ],
+    [
+      "^(875 North Michigan|John Hancock)",
+      "glass",
+      0
+    ],
+    [
+      "^Merchandise Mart",
+      "stone",
+      0
+    ],
+    [
+      "^Tribune Tower$",
+      "stone",
+      0
+    ],
+    [
+      "^Wrigley Building$",
+      "stone",
+      3
+    ],
+    [
+      "^Aon Center$",
+      "stone",
+      3
+    ]
+  ],
+  "open": [
+    "Chicago River",
+    "Calumet River",
+    "Harbor",
+    "Turning Basin",
+    "Ogden Slip"
+  ]
+}

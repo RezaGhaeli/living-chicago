@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "id": "chicago",
+  "name": "Chicago",
+  "title": "Living Chicago",
+  "region": "Chicago",
+  "description": "A miniature Chicago between the river and Lake Michigan, built from open data.",
+  "tz": "America/Chicago",
+  "center": {
+    "lat": 41.8819,
+    "lon": -87.6278
+  },
+  "bounds": {
+    "south": 41.64,
+    "west": -87.95,
+    "north": 42.05,
+    "east": -87.5
+  },
+  "view": {
+    "open": {
+      "x": 0,
+      "z": 300,
+      "dist": 5200,
+      "az": 20,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": 0,
+      "z": 300,
+      "dist": 6800,
+      "az": 20,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "The Loop",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 3200,
+        "az": 20,
+        "tilt": 40
+      }
+    ],
+    [
+      "Willis Tower",
+      {
+        "x": -672,
+        "z": 333,
+        "dist": 1600,
+        "az": 20,
+        "tilt": 40
+      }
+    ],
+    [
+      "Merchandise Mart and the river",
+      {
+        "x": -631,
+        "z": -733,
+        "dist": 1500,
+        "az": 20,
+        "tilt": 40
+      }
+    ],
+    [
+      "875 North Michigan (Hancock)",
+      {
+        "x": 407,
+        "z": -1877,
+        "dist": 1600,
+        "az": 20,
+        "tilt": 40
+      }
+    ],
+    [
+      "Navy Pier",
+      {
+        "x": 1951,
+        "z": -1088,
+        "dist": 1800,
+        "az": 20,
+        "tilt": 40
+      }
+    ],
+    [
+      "Millennium Park",
+      {
+        "x": 432,
+        "z": -78,
+        "dist": 1300,
+        "az": 20,
+        "tilt": 40
+      }
+    ],
+    [
+      "Museum Campus",
+      {
+        "x": 1145,
+        "z": 1933,
+        "dist": 2200,
+        "az": 20,
+        "tilt": 40
+      }
+    ],
+    [
+      "Whole area",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 13200,
+        "az": 0,
+        "tilt": 50
+      }
+    ]
+  ],
+  "labels": {
+    "water": [
+      [
+        "Lake Michigan",
+        4300,
+        0,
+        60
+      ]
+    ]
+  },
+  "text": {
+    "searchHint": "Try “Willis Tower” or “Navy Pier”.",
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  }
+}
