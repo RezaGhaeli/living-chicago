@@ -11,5 +11,6 @@ How to run the project is in the [main README](../../README.md).
 
 - After changing `bounds`, run `npm run bake` again. The old cut is cleared for you, and the large map download is kept.
 - `BAKE_WORKERS` sets how many processes build the map. The default is 2, for a Mac with 16 GB of memory.
-- Live feeds must subtract the same 176 m: aircraft altitudes, the airports' `groundM` and `geoidM`, and the lake gauge, which should be
-  reported as metres above 176.0 m (IGLD 1985).
+- `datumM` in `city.json` is the lake's height above sea level (176 m, IGLD 1985). Feeds keep true heights above sea level, and the map
+  subtracts it when it draws aircraft. A lake gauge should be reported as metres above 176.0 m.
+- `airport` is O'Hare, used for runway names. Midway's flights are shown too, without runway names.

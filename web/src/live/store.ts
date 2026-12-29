@@ -2,6 +2,8 @@ import type { CityEvent, Delta, Entity, EnvReading, Observation, SourceHealth } 
 
 type Fn = () => void;
 /** Client mirror of the server's state, kept in step over Server-Sent Events. */
+/** Built by tools/pack-static.sh: the city as plain files, with no server behind it and so no live feeds. */
+export const STATIC = !!(import.meta as any).env?.VITE_STATIC;
 export class Live {
   entities = new Map<string, Entity>(); events = new Map<string, CityEvent>(); env = new Map<string, EnvReading>(); obs = new Map<string, Observation>(); health = new Map<string, SourceHealth>();
   skew = 0; connected = false; lastMsg = 0; private es: EventSource | null = null; private wait = 1000;
@@ -9,6 +11,7 @@ export class Live {
   now() { return Date.now() + this.skew; }
   get<T = any>(k: string): T | undefined { return this.env.get(k)?.value as T; }
   start() {
+    if (STATIC) return;
     this.es?.close(); const es = (this.es = new EventSource('/api/stream')); this.lastMsg = Date.now();
     es.addEventListener('s', (m) => { this.wait = 1000; this.snapshot(JSON.parse((m as MessageEvent).data)); this.state(true); });
     es.addEventListener('d', (m) => { this.lastMsg = Date.now(); this.delta(JSON.parse((m as MessageEvent).data), false); });

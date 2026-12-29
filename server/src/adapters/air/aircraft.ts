@@ -73,7 +73,7 @@ export default defineAdapter({
       let rw: { op: 'arr' | 'dep'; rwy: string } | undefined;
       const heli = isHeli(a);
       if (AIRPORT && !ground && !heli && alt != null && gs != null && a.track != null && vr != null && distM(a.lat, a.lon, AIRPORT.lat, AIRPORT.lon) < 20e3) {
-        rw = classify({ lat: a.lat, lon: a.lon, alt, track: a.track, gs, vr });
+        rw = classify({ lat: a.lat, lon: a.lon, alt: alt - (AIRPORT.groundM ?? 0), track: a.track, gs, vr });
         if (rw && airline) log.add(a.hex, rw.op, rw.rwy, t);
       }
       if (airline) calls.push(airline);

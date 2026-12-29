@@ -2,7 +2,9 @@
 
 **A 3D digital twin of Chicago in the browser, built from open data.**
 
-The whole city, from O'Hare to the far South Side, with terrain, water, streets, parks and buildings at their mapped heights. The light follows the real time of day in Chicago. Live aircraft, trains and buses are planned next.
+The whole city, from O'Hare to the far South Side, with terrain, water, streets, parks and buildings at their mapped heights. The light follows the real time of day in Chicago. Run it yourself to see live aircraft over the city. Trains and buses are planned next.
+
+**[Explore the 3D city online](https://stylish-snow-fish-23.hostingersite.com)**. This public copy does not include the live aircraft yet.
 
 ![Downtown Chicago in afternoon light, with the river, the Loop, Grant Park, Navy Pier and Soldier Field](docs/media/chicago-cover.jpg)
 
@@ -16,14 +18,14 @@ From Chicago’s iconic skyline and moving trains to its traffic, building permi
 
 ## Status
 
-An early version that runs on your own computer. There is no public site yet.
+An early version. The 3D city is [online](https://stylish-snow-fish-23.hostingersite.com). Live feeds need a server that is always running, so for now they work only when you run the project on your own computer.
 
 | Part | State |
 |---|---|
 | Buildings, terrain, streets, parks, river and lake | Working |
 | Day and night lighting, building lights, water reflections | Working |
 | Street traffic and lit windows | Simulated, not measured |
-| Aircraft | Next |
+| Aircraft | Live, from volunteer receivers through [adsb.fi](https://adsb.fi), with adsb.lol as a fallback |
 | CTA trains and buses, Metra | Planned, needs API keys |
 | Divvy stations, weather alerts, lake level | Planned |
 | Building heights from Cook County LiDAR | Planned |
@@ -37,6 +39,7 @@ The engine comes from Living Boston, which was made for a city at sea level. Chi
 - **The lake as zero.** The engine draws open water at 0 m, but Lake Michigan's reference level is 176 m. Heights here are counted from the lake, and the river and harbors sit at its level.
 - **Taller buildings.** The standard map build limits buildings to 120 m. This one allows 600 m.
 - **Tower setbacks.** Where OpenStreetMap maps a tower's parts, the tower is built from them. Willis Tower steps in as it rises instead of being one block.
+- **Aircraft at the right height.** Feeds report height above sea level, so the map subtracts the lake's 176 m.
 - **Two rendering fixes.** Black patches in water reflections, seen on an Apple M2 Pro, and towers above 255 m that glowed solid red at night.
 
 The map changes are in [`cities/chicago/`](cities/chicago). The rendering fixes are in [`web/src/engine/buildings.ts`](web/src/engine/buildings.ts).
@@ -49,13 +52,13 @@ You need macOS or Linux (on Windows, use WSL), Node 22.12 or newer, git and [uv]
 git clone https://github.com/RezaGhaeli/living-chicago.git
 cd living-chicago
 npm install
-printf 'CITY=chicago\nDISABLE_ADAPTERS=.\n' >> .env
+printf '%s\n' 'CITY=chicago' 'DISABLE_ADAPTERS=^(?!aircraft$)' >> .env
 npm run bake     # downloads the map data and builds the 3D city
 npm run dev      # then open http://localhost:5173
 ```
 
 - `npm run bake` is needed once, and again when the map settings change. It downloads about 350 MB for the Illinois street map, plus buildings and terrain.
-- `DISABLE_ADAPTERS=.` turns off every live feed. Aircraft and other feeds are not adjusted to the lake's level yet.
+- `DISABLE_ADAPTERS=^(?!aircraft$)` turns on aircraft only. The other shared feeds are not set up for Chicago yet. `DISABLE_ADAPTERS=.` turns every feed off.
 - If port 5173 is busy, the terminal shows the address in use.
 
 **Short on memory or time?** Build downtown only by using these bounds in `cities/chicago/city.json`:
@@ -76,7 +79,7 @@ Drag to pan, right-drag to turn and tilt, scroll to zoom.
 
 ```
 OpenStreetMap · Overture · elevation tiles ──► bake ──► 3D tiles ──► browser
-live feeds (planned) ──► adapters ──► one shared stream ────────────► browser
+live feeds ──► adapters ──► one shared stream ────────────► browser
 ```
 
 The browser side is Three.js with hand-written shaders, and the server is a single Node process. The map build is Python. More in [ARCHITECTURE.md](ARCHITECTURE.md), [writing an adapter](docs/ADAPTERS.md) and [starting a new city](docs/NEW_CITY.md).
@@ -93,6 +96,7 @@ The browser side is Three.js with hand-written shaders, and the server is a sing
 
 - **Streets, water, parks and building parts:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License
 - **Buildings and the lake outline:** [Overture Maps Foundation](https://overturemaps.org/), Open Database License
+- **Aircraft:** [adsb.fi](https://adsb.fi), for personal, non-commercial use, and [adsb.lol](https://adsb.lol), Open Database License
 - **Terrain:** [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) on AWS Open Data
 
 Data keeps its own licenses. [DATA_LICENSES.md](DATA_LICENSES.md) covers the original project's sources, including the shared feeds that Chicago may use later.

@@ -23,6 +23,8 @@ export interface City {
   center: { lat: number; lon: number };
   /** what is baked and what feeds are clipped to */
   bounds: { south: number; west: number; north: number; east: number };
+  /** height above sea level of the baked map's zero, metres, for a city whose heights are counted from a lake. Left out, 0. */
+  datumM?: number;
   /** where ships are followed: [south, west, north, east]. Left out, the bounds are used. */
   sea?: [number, number, number, number];
   /** where aircraft are asked for: a point and a radius in nautical miles. Left out, the centre and 40. */
@@ -142,6 +144,7 @@ export function check(c: any, id: string): City {
   const n = c.newsletter;
   if (n !== undefined && (!web(n?.action) || typeof n.label !== 'string' || !n.label || (n.tag !== undefined && !/^[a-z0-9-]+$/.test(n.tag)) || (n.credit !== undefined && !(Array.isArray(n.credit) && typeof n.credit[0] === 'string' && web(n.credit[1]))))) bad('"newsletter" needs an https "action" and a "label"; "tag" is lowercase letters, digits and hyphens; "credit" is [text, https address]');
   if (c.credit !== undefined && typeof c.credit !== 'boolean') bad('"credit" is true or false');
+  if (c.datumM !== undefined && !num(c.datumM, -500, 6000)) bad('"datumM" is a height in metres');
   if (c.seasons !== undefined && !['north', 'south', 'evergreen'].includes(c.seasons)) bad('"seasons" is "north", "south" or "evergreen"');
   return c as City;
 }
