@@ -2,9 +2,9 @@
 
 **A 3D digital twin of Chicago in the browser, built from open data.**
 
-The whole city, from O'Hare to the far South Side, with terrain, water, streets, parks and buildings at their mapped heights. The light follows the real time of day in Chicago. Aircraft, road speeds and traffic incidents are live. Trains and buses are planned next.
+The whole city, from O'Hare to the far South Side, with terrain, water, streets, parks and buildings at their mapped heights. The light follows the real time of day in Chicago. Aircraft are live. Trains and buses are planned next.
 
-**[See it live](https://srv2316414.hstgr.cloud)**, with real aircraft and road traffic.
+**[See it live](https://srv2316414.hstgr.cloud)**, with real aircraft.
 
 ![Downtown Chicago in afternoon light, with the river, the Loop, Grant Park, Navy Pier and Soldier Field](docs/media/chicago-cover.jpg)
 
@@ -18,13 +18,13 @@ From Chicago’s iconic skyline and moving trains to its traffic, building permi
 
 ## Status
 
-An early version. The 3D city is [online](https://srv2316414.hstgr.cloud), with live aircraft, road speeds and traffic incidents.
+An early version. The 3D city is [online](https://srv2316414.hstgr.cloud), with live aircraft.
 
 | Part | State |
 |---|---|
 | Buildings, terrain, streets, parks, river and lake | Working |
 | Day and night lighting, building lights, water reflections | Working |
-| Road speeds and incidents | Live, from [TomTom](https://www.tomtom.com), on main roads |
+| Road speeds and incidents | Not on the public site. The code includes a TomTom feed for private testing, which needs your own key |
 | Individual street cars and lit windows | Simulated, not measured |
 | Aircraft | Live, from volunteer receivers through [adsb.fi](https://adsb.fi), with adsb.lol as a fallback |
 | CTA trains and buses, Metra | Planned, needs API keys |
