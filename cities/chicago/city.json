@@ -151,6 +151,21 @@
   },
   "text": {
     "searchHint": "Try “Willis Tower” or “Navy Pier”.",
+    "live": {
+      "welcome": "The planes here are real and moving now, and road traffic speeds and incidents are live.",
+      "about": "Planes are real and shown where they were last reported, a few seconds behind. Traffic speeds are updated about every 8 minutes and incidents about every 20. The sun follows the real one. Trains, buses, weather and lake level are not connected yet."
+    },
+    "credits": [
+      "Map: © ",
+      ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " and Overture Maps Foundation. Aircraft: ",
+      ["adsb.fi", "https://adsb.fi"],
+      " and ",
+      ["adsb.lol", "https://adsb.lol"],
+      ". Traffic: © ",
+      ["TomTom", "https://www.tomtom.com"],
+      "."
+    ],
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
   }
 }

@@ -72,6 +72,8 @@ export interface City {
     form?: string;
     /** the Sources paragraph: strings, and [label, address] pairs for links */
     credits?: (string | [string, string])[];
+    /** what is live here, when it is not trains, buses, ferries, planes, tide and weather: a sentence for the welcome card and one for About */
+    live?: { welcome: string; about: string };
     /** who runs this, and what it is not */
     standing?: string;
     /** the local name of the bike share, and of any layer in the Layers panel by its id */
